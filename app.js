@@ -55,6 +55,9 @@ app.get("/listings/:id",wrapAsync (async (req, res) => {
 
 //create Route
 app.post("/listings", wrapAsync(async (req, res) => {
+    if (!req.body.listing){
+        thrownewExpressError(400,"Send valid listing data");
+    }
     const newListing = new Listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
@@ -77,6 +80,9 @@ app.get("/listings/:id/edit", wrapAsync (async(req, res )=> {
 
 // Update Route
 app.put("/listings/:id", wrapAsync (async (req, res) => {
+    if (!req.body.listing){
+        thrownewExpressError(400,"Send valid listing data");
+    }
     let { id } = req.params;
     await Listing.findByIdAndUpdate(id, { ...req.body.listing });
     res.redirect(`/listings/${id}`);
@@ -114,7 +120,8 @@ app.use( (req, res, next) => {
 
 app.use((err, req, res, next) =>{
    let { statusCode = 500, message = "Something went wrong"} = err;
-   res.status(statusCode).send(message);
+   res.status(statusCode).render("error.ejs", { message});
+//    res.status(statusCode).send(message);
 });
 
 app.listen(3000, () => {
