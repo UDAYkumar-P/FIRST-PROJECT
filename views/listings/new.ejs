@@ -1,0 +1,53 @@
+<%- layout("layouts/boilerplate")  %>
+
+<div class="row mt-3"> 
+    
+    <div class="col-8 offset-2 ">  
+
+        <h3>Create New Listing</h3>
+    
+        <form method="post" action="/listings" novalidate class="needs-validation"  >
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input name="listing[title]" type="text" placeholder="Add a catchy title" class="form-control" required/>
+                <div class="valid-feedback">Title looks good!</div>
+                <div class="invalid-feedback">Enter the Title</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-lable">Description</label>
+                <textarea name="listing[description]" placeholder="" class="form-control" required></textarea>
+                <div class="invalid-feedback">Enter the description</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-lable">Image Link</label>
+                <input name="listing[image]" type="text" placeholder="enter image URL/Link" class="form-control" />
+            </div>
+        
+            <div class="row">
+                <div class="mb-3 col-md-4">
+                    <label for="price" class="form-lable">Price</label>
+                    <input name="listing[price]" type="number" placeholder="1200" class="form-control" required/>
+                    <div class="invalid-feedback">Enter the Price</div>
+                </div>
+        
+                <div class="mb-3 col-md-8">
+                    <label for="country" class="form-lable">Country</label>
+                    <input name="listing[country]" type="text" placeholder="INDIA" class="form-control" required/>
+                    <div class="invalid-feedback">Enter the Country</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-lable">Location</label>
+                <input name="listing[location]" type="text" placeholder="Karnataka,Goa"class="form-control" required />
+                <div class="invalid-feedback">Enter the Location</div>
+            </div>
+            <br>
+            <button class="btn btn-dark add-btn mt-3">ADD</button>
+            <br>
+        </form>
+    </div> 
+</div>
